@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rock Paper Scissors</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .choices { display: flex; gap: 10px; margin-bottom: 16px; }
+    .score { display: flex; justify-content: space-around; margin-bottom: 16px; font-weight: bold; color: #38bdf8; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Rock Paper Scissors</h1>
+    <div class="score">
+      <span>You: <span id="userScore">0</span></span>
+      <span>Computer: <span id="compScore">0</span></span>
+    </div>
+    <div class="choices">
+      <button onclick="play('Rock')">Rock</button>
+      <button onclick="play('Paper')">Paper</button>
+      <button onclick="play('Scissors')">Scissors</button>
+    </div>
+    <div id="result" class="result-box">Choose your move!</div>
+  </div>
+  <script>
+    let uScore = 0, cScore = 0;
+    function play(userChoice) {
+      const opts = ["Rock", "Paper", "Scissors"];
+      const compChoice = opts[Math.floor(Math.random() * 3)];
+      let outcome = "";
+      if (userChoice === compChoice) {
+        outcome = "It's a Draw!";
+      } else if (
+        (userChoice === "Rock" && compChoice === "Scissors") ||
+        (userChoice === "Paper" && compChoice === "Rock") ||
+        (userChoice === "Scissors" && compChoice === "Paper")
+      ) {
+        uScore++;
+        outcome = "You Win!";
+      } else {
+        cScore++;
+        outcome = "Computer Wins!";
+      }
+      document.getElementById("userScore").textContent = uScore;
+      document.getElementById("compScore").textContent = cScore;
+      document.getElementById("result").innerHTML = `You chose <b>${userChoice}</b> | CPU chose <b>${compChoice}</b><br><span style="color:#38bdf8;margin-top:6px;">${outcome}</span>`;
+    }
+  </script>
+</body>
+</html>
